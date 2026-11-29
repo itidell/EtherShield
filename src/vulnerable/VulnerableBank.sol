@@ -11,11 +11,10 @@ contract VulnerableBank {
     function withdraw(uint256 amount) external {
         require(balances[msg.sender] >= amount, "not enough balance");
 
-        (bool success, ) = msg.sender.call{value: amount}("");
+        (bool success,) = msg.sender.call{value: amount}("");
         require(success, "Transfer failed");
         unchecked {
             balances[msg.sender] -= amount;
         }
-        
     }
 }

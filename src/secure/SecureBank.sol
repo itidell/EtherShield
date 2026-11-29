@@ -1,4 +1,3 @@
-
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
@@ -13,11 +12,8 @@ contract SecureBank {
         require(balances[msg.sender] >= amount, "not enough balance");
         balances[msg.sender] -= amount;
 
-        (bool success, ) = msg.sender.call{value: amount}("");
-    
-        
-        require(success, "Transfer failed");
+        (bool success,) = msg.sender.call{value: amount}("");
 
-        
+        require(success, "Transfer failed");
     }
 }

