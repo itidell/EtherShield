@@ -6,7 +6,7 @@ import {VulnerableBank} from "../src/vulnerable/VulnerableBank.sol";
 import {Attacker} from "../src/vulnerable/Attacker.sol";
 
 contract ReentrancyTest is
-    Test //this is the test contract ( the is test means it inherits the toolkit without it vm.deal and consol.log wouldn't exist )
+    Test //this is the test contract ( this is test means it inherits the toolkit without it vm.deal and consol.log wouldn't exist )
 {
     VulnerableBank bank;
     Attacker attacker;
