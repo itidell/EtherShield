@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
+
 import "forge-std/Test.sol"; //brings in Foundry's testing toolkit. It gives us the vm helpers and console.log.
 import {SecureBank} from "../src/secure/SecureBank.sol";
 import {Attacker} from "../src/vulnerable/Attacker.sol";
@@ -11,7 +12,6 @@ contract SecureBanktest is
     Attacker attacker;
 
     function setUp() public {
-        //Foundry runs this automatically before each test. It builds the stage.
         bank = new SecureBank(); // create a real bank
         attacker = new Attacker(address(bank)); //creats  a real attacker  and gives its constructor the bank's address
 
@@ -27,7 +27,7 @@ contract SecureBanktest is
         bank.deposit{value: 5 ether}();
     }
 
-    function testAttack() public {
+    function testAttacks() public {
         //anyfunction starts with test is run by fundary
         vm.deal(address(this), 1 ether);
 
@@ -38,5 +38,20 @@ contract SecureBanktest is
 
         console.log("Bank balance after:", address(bank).balance);
         console.log("Attacker balance after:", address(attacker).balance);
+    }
+
+    function testFuzz_WithdrawNeverExceedsBalance(uint256 amount) public {
+        vm.assume(amount > 0 && amount <= 5 ether);
+
+        address user = address(0x3);
+        vm.deal(user, amount);
+        vm.prank(user);
+        bank.deposit{value: amount}();
+
+        vm.prank(user);
+        bank.withdraw(amount);
+
+        assertEq(bank.balances(user), 0);
+        assertEq(address(user).balance, amount);
     }
 }
